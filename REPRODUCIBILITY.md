@@ -18,6 +18,33 @@ python -m unittest discover -s tests -v
 This checks the saved endpoint counterexamples, small first-return identities,
 and selected exact recurrence certificates.
 
+## Independent 14-script audit
+
+The standalone scripts do not import the principal analysis module:
+
+```bash
+for script in verification/[0-1][0-9]_*.py; do
+  python "$script"
+done
+```
+
+The claim-to-script map and the exact strength of each check are in
+`verification/README.md`. In particular,
+`07_theta_numeric_audit.py` is a numerical transcription audit, not an
+analytic proof.
+
+CI runs the endpoint local-minimum search through length 18. The heavier
+recorded audit through length 20 is:
+
+```bash
+python verification/14_endpoint_local_minima.py --max-length 20
+```
+
+The successful length-20 result is exhaustive over all binary 9/10 words of
+each length up to 20. It remains a finite result. The recorded environment,
+word counts, outcome, and verifier hash are in
+`verification/results/local-minima-through-20.json`.
+
 ## Structural audit
 
 ```bash

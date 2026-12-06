@@ -44,8 +44,11 @@ exponential searches with meet-in-the-middle searches.
 
   where `0` denotes run 9 and `1` denotes run 10.
 - The weaker claim that every non-all-9 word has *some* endpoint-lowering
-  10-to-9 move survives exhaustive testing only through length 15. It remains
+  10-to-9 move survives exhaustive testing through length 20. It remains
   unproved and may still be false at greater length.
+- Fourteen standalone verification programs now reproduce the main finite
+  tables, exact identities, numerical constants, and saved counterexamples
+  without importing the principal analysis module.
 
 See [STATUS.md](STATUS.md) for the claim-by-claim boundary between exact
 identities, finite computation, refuted conjectures, and open problems.
@@ -55,13 +58,16 @@ identities, finite computation, refuted conjectures, and open problems.
 ```text
 src/collatz_return_map_analysis.py  Exact arithmetic and search code
 tests/test_certificates.py          Fast regression certificates
+verification/                       Standalone independent audits
 notes/research-notes-ja.md          Detailed Japanese working notes
 notes/research-roadmap-ja.md        Historical roadmap and route changes
+notes/generalization-four-interval.md  Scoped four-interval example
+notes/positive-lift-target.md       Exact next theorem target
 STATUS.md                           Authoritative research status
 REPRODUCIBILITY.md                  Commands and expected certificates
 ```
 
-The two files under `notes/` deliberately preserve failed approaches and
+The historical working notes deliberately preserve failed approaches and
 intermediate reasoning. They are not the authoritative statement of what is
 currently believed.
 
@@ -76,6 +82,7 @@ python src/collatz_return_map_analysis.py \
   --verify-limit 5000 \
   --scan-limit 10000 \
   --branch-max-h 32
+for script in verification/[0-1][0-9]_*.py; do python "$script"; done
 ```
 
 The second command runs the structural audit and a small record scan. Larger

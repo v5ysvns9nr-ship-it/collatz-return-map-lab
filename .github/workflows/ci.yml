@@ -11,10 +11,12 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -22,7 +24,31 @@ jobs:
           python-version: "3.11"
 
       - name: Compile analysis module
-        run: python -m py_compile src/collatz_return_map_analysis.py
+        run: python -m py_compile src/collatz_return_map_analysis.py verification/*.py
+
+      - name: Reject exposed relay addresses in reachable history
+        run: |
+          if test -f .github/workflows/rewrite-private-email.yml; then
+            echo 'One-time history sanitization is still running; final CI will recheck.'
+            exit 0
+          fi
+          if git log --format='%ae%n%ce' | grep -E 'privaterelay\.appleid\.com'; then
+            echo 'A reachable commit exposes an Apple private-relay address.' >&2
+            exit 1
+          fi
 
       - name: Run exact certificate tests
         run: python -m unittest discover -s tests -v
+
+      - name: Run independent verification suite
+        run: |
+          for script in verification/[0-1][0-9]_*.py; do
+            python "$script"
+          done
+
+      - name: Run structural audit
+        run: |
+          python src/collatz_return_map_analysis.py \
+            --verify-limit 2000 \
+            --scan-limit 5000 \
+            --branch-max-h 24

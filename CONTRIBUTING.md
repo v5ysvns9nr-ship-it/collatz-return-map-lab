@@ -28,3 +28,16 @@ an infinite statement into a theorem.
 - Add a lightweight certificate for expensive searches.
 - Preserve explicit counterexamples when retiring a conjecture.
 - Run the test suite before submitting a pull request.
+
+## Commit identity and privacy
+
+Before committing from a new clone, use the repository owner's GitHub noreply
+address rather than a private or relay address:
+
+```bash
+git config user.name "Mio"
+git config user.email "281649719+v5ysvns9nr-ship-it@users.noreply.github.com"
+```
+
+Check the proposed commits with `git log --format='%an <%ae>'`. CI reports a
+failure if a reachable commit exposes an Apple private-relay address.

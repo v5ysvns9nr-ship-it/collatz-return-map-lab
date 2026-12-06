@@ -1,0 +1,12 @@
+{
+  "audit_date": "2026-12-07",
+  "command": "python verification/14_endpoint_local_minima.py --max-length 20",
+  "python": "3.12.16",
+  "max_length": 20,
+  "binary_words_evaluated": 2097150,
+  "non_all_nine_words_tested_for_descent": 2097130,
+  "non_all_nine_local_minimum_found": false,
+  "all_nine_was_global_minimum_at_every_tested_length": true,
+  "approximate_wall_seconds": 147,
+  "script_sha256": "a1a58bd37f24816c6a8b39044bd553942766c1845f6433a0da0fe058bc0dd5b6"
+}
